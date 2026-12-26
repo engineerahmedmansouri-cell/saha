@@ -1,46 +1,75 @@
-# CTF Lab — مختبر CTF
+# Saha — ساحة
 
-بيئة لينكس جاهزة (Ubuntu 24.04) على GitHub Codespaces، بتفتح من متصفح الموبايل، مجانية ومن غير كارت بنك.
+**A security lab that opens in your browser in about a minute. Twelve challenges, Arabic first, nothing to install.**
 
-A ready-to-use Linux lab for CTF beginners, running free on GitHub Codespaces.
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/engineerahmedmansouri-cell/saha)
 
-## افتح البيئة / Open
+![The lab after a fresh codespace](docs/codespace.png)
 
-https://codespaces.new/engineerahmedmansouri-cell/ctf-lab
+## The problem
 
-أو من صفحة الريبو: **Code → Codespaces → Create codespace on main**.
+Learning security hands-on usually needs three things most people do not have: a Linux machine, a
+machine strong enough to run one, and material written in their own language. The beginner material
+that does exist is in English, and half of it assumes a paid course around it.
 
-الشرح الكامل بالعربي في [ابدأ من هنا.md](ابدأ%20من%20هنا.md).
+Saha removes all three. A GitHub Codespace is free, runs in the browser on a phone, and this repository
+turns it into a working lab in one command: the tools installed, twelve challenges built, and a script
+that solves all twelve to prove they work.
 
-## الأدوات المثبتة / Installed tools
+## Open it
 
-| الأداة | الاستخدام |
-| --- | --- |
-| python3 + pwntools | سكربتات وبفّر أوفر فلو |
-| nc (netcat) | الاتصال بخدمات CTF |
-| binwalk | الملفات المخبّى جواها ملفات تانية |
-| exiftool | بيانات الصور والملفات |
-| steghide | إخفاء/استخراج بيانات جوه الصور |
-| john | كسر الهاشات |
-| sqlmap | حقن SQL |
-| ffuf | فحص المسارات والبارامترات |
-| jq | تنسيق JSON |
-| curl | طلبات HTTP |
-| gcc, gdb, binutils | بناء وتحليل البرامج |
+1. Press the button above (or open `https://codespaces.new/engineerahmedmansouri-cell/saha`).
+2. Wait for the build. The first one takes two or three minutes.
+3. The terminal ends with the twelve challenges built and solved by the verifier. Start at `challenges/01-base64`.
 
-## الملفات
+No card, no local install. The free personal account includes 120 core-hours a month, which is about
+60 hours on a two-core machine, and the codespace stops itself when you close the tab.
 
-- `.devcontainer.json` — إعداد البيئة (بيتبني أول مرة الكودسبيس بتفتح).
-- `setup.sh` — سكربت تثبيت الأدوات وبناء التحديات.
-- `challenges/` — ٥ تحديات مبتدئين.
-- `ابدأ من هنا.md` — خطوات الفتح من الموبايل وحل أول ٥ تحديات.
+## The challenges
 
-## الحصة المجانية / Free quota
+| # | Challenge | Field | Level |
+| --- | --- | --- | --- |
+| 01 | A coded letter | Encoding | beginner |
+| 02 | A shifted message | Encoding | beginner |
+| 03 | Sixteen-base numbers | Encoding | beginner |
+| 04 | Inside the program | Binaries | beginner |
+| 05 | The token that was removed | Git history | intermediate |
+| 06 | A visitor who was not a visitor | Log analysis | intermediate |
+| 07 | The station photograph | Steganography | intermediate |
+| 08 | A word from a list | Hash cracking | intermediate |
+| 09 | One permission too many | Linux | advanced |
+| 10 | A script every five minutes | Linux | advanced |
+| 11 | The table that is not shown | Web | advanced |
+| 12 | Four layers | Encoding | advanced |
 
-حساب GitHub الشخصي المجاني فيه ١٢٠ ساعة-نواة شهريًا (حوالي ٦٠ ساعة على جهاز 2-core) + ١٥ جيجا تخزين. مفيش كارت مطلوب؛ لو خلصت الحصة الاستخدام بيتقفل لحد أول الشهر الجديد.
+Each challenge has its own folder with a short Arabic brief, a hint, and the files. The solution for
+each one is in `solutions/`, written to teach the idea, not only the answer.
 
-Free personal accounts include 120 core-hours and 15 GB-month of Codespaces storage, no payment method required.
+## Tools in the box
 
-## الترخيص
+`python3` and pwntools, `nc`, `binwalk`, `exiftool`, `steghide`, `john`, `sqlmap`, `sqlite3`, `ffuf`,
+`jq`, `curl`, `gcc`, `gdb`, `binutils`, `xxd`, `tree`.
 
-للاستخدام الشخصي.
+## How it works
+
+```
+tools/build.py     builds the twelve challenges from one definition list
+tools/verify.py    solves all twelve and fails if any answer is missing
+setup.sh           installs the tools, builds, then verifies (runs on codespace create)
+challenges/        generated, one folder per challenge
+solutions/         one file per challenge
+```
+
+Building and verifying by hand:
+
+```bash
+python3 tools/build.py
+python3 tools/verify.py
+```
+
+The verifier is the reason the lab can be trusted: it solves every challenge with the same tools a
+learner has, so a broken challenge fails the build instead of wasting someone's evening.
+
+## License
+
+MIT. See `LICENSE`.

@@ -1,5 +1,5 @@
 {
-  "name": "CTF Lab",
+  "name": "Saha — security lab",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "remoteUser": "vscode",
   "postCreateCommand": "bash setup.sh",
