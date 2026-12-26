@@ -129,10 +129,10 @@ SOLVERS = {
 
 def main() -> int:
     if not CH.exists():
-        print("challenges/ مش موجود. شغّل python3 tools/build.py الأول.")
+        print("challenges/ is missing. Run python3 tools/build.py first.")
         return 2
 
-    print("بحل التحديات:")
+    print("solving the twelve challenges:")
     for spec in SPECS:
         solver = SOLVERS[spec["builder"]]
         try:
@@ -144,9 +144,9 @@ def main() -> int:
 
     print()
     if failures:
-        print(f"فشل {len(failures)} من {len(SPECS)}")
+        print(f"failed: {len(failures)} of {len(SPECS)}")
         return 1
-    print(f"كل التحديات اتحلت: {len(SPECS)} من {len(SPECS)}")
+    print(f"all twelve solved: {len(SPECS)}/{len(SPECS)}")
     return 0
 
 

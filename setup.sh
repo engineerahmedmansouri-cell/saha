@@ -28,5 +28,4 @@ python3 tools/build.py
 echo
 python3 tools/verify.py
 echo
-echo "افتح challenges/ وابدأ من 01. الحلول في solutions/ بس بعد ما تحاول."
-echo "Start at challenges/01-base64. Solutions are in solutions/ — try first."
+echo "Start at challenges/01-base64. Solutions are in solutions/ - try them yourself first."
